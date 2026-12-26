@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A plain-language introduction to Snowflake: the platform model, storage, compute, cloud services and the main concepts to understand first.">
+<title>Snowflake Platform Basics | Snowflake Simplified</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header>
+<a class="brand" href="../index.html"><img class="brand-logo" src="../assets/snowflake-simplified-logo.webp" alt="Snowflake Simplified"></a>
+<button id="menu">☰</button>
+<nav><a href="../index.html#explore">Explore</a><a href="fundamentals.html">Fundamentals</a><a href="../decisions/index.html">Decision Guides</a><a href="../index.html#build">Implementation</a></nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<label>FUNDAMENTALS · LESSON 01</label>
+<h1>Snowflake platform basics.<br><em>Start with the mental model.</em></h1>
+<p>Snowflake is a cloud data platform designed to help teams store data, process workloads and use data for analytics and other supported capabilities. The key to understanding it is to separate the data you keep from the compute resources that work on it and the platform services that coordinate everything.</p>
+<a class="button" href="#mental-model">Understand the platform</a>
+<small>Independent SS learning guide. Check official Snowflake sources for current product details.</small>
+</div>
+<div class="art"><div class="orbit"></div><div class="core">❄<small>SNOWFLAKE<br>DATA · COMPUTE · SERVICES</small></div><aside class="float one">Storage<small>Keep the data</small></aside><aside class="float two">Compute<small>Run workloads</small></aside><aside class="float three">Services<small>Coordinate platform</small></aside></div>
+</section>
+
+<section class="section" id="mental-model">
+<label>THE FIRST MENTAL MODEL</label>
+<h2>Three layers.<br><em>One managed platform.</em></h2>
+<p class="intro">Snowflake's architecture is commonly explained through three major layers. They work together, but each has a different responsibility.</p>
+<div class="grid">
+<article><label>01 · STORAGE</label><h3>Where data lives</h3><p>Snowflake stores structured and supported semi-structured data in managed storage. You work with tables and other objects while Snowflake manages the underlying storage organisation.</p><p><b>Think:</b> What data do I need to retain and how should I organise it?</p></article>
+<article><label>02 · COMPUTE</label><h3>What processes the work</h3><p>Virtual warehouses provide compute for queries and many data workloads. Compute can be selected and managed separately from the data being stored.</p><p><b>Think:</b> Which workloads need resources and how should they run?</p></article>
+<article><label>03 · CLOUD SERVICES</label><h3>What coordinates the platform</h3><p>The cloud services layer supports platform coordination and management functions such as authentication, metadata, query optimisation and access control.</p><p><b>Think:</b> How does the platform manage and coordinate activity?</p></article>
+</div>
+</section>
+
+<section class="dark">
+<div><label>WHY THIS MODEL MATTERS</label><h2>Data and compute<br><em>are not the same thing.</em></h2><p>Keeping storage and compute conceptually separate helps you reason about workload isolation, scaling, performance and consumption. It also gives you a foundation for understanding warehouses, data organisation and platform governance.</p></div>
+<div class="questions"><p>Storage — the data persists independently of a particular warehouse.</p><p>Compute — a warehouse supplies resources to execute supported workloads.</p><p>Services — the platform coordinates access and execution.</p><p>Architecture — the layers cooperate rather than operate as unrelated products.</p></div>
+</section>
+
+<section class="section">
+<label>HOW THE MAIN PIECES FIT TOGETHER</label>
+<h2>From data to workload.<br><em>Follow the flow.</em></h2>
+<div class="grid">
+<article><label>ORGANISE</label><h3>Databases and schemas</h3><p>Use databases and schemas to organise objects. Tables, views and other objects sit within this logical structure.</p></article>
+<article><label>STORE</label><h3>Tables and data</h3><p>Data is held in Snowflake-managed storage. Micro-partitions and metadata help Snowflake organise data and process queries efficiently.</p></article>
+<article><label>RUN</label><h3>Warehouses and queries</h3><p>Queries and supported workloads use compute resources. Warehouse configuration and workload patterns affect runtime and credit consumption.</p></article>
+<article><label>CONNECT</label><h3>Users and applications</h3><p>People and applications connect through interfaces, drivers, connectors and APIs. Access is governed by identities, roles and privileges.</p></article>
+</div>
+</section>
+
+<section class="section">
+<label>DECISIONS THIS FOUNDATION HELPS YOU MAKE</label>
+<h2>Understand the basics.<br><em>Ask better design questions.</em></h2>
+<div class="grid">
+<article><h3>Workload isolation</h3><p>Should teams or workloads share a warehouse or use separate compute? Consider concurrency, performance, cost and operational ownership.</p></article>
+<article><h3>Data organisation</h3><p>How should databases, schemas and objects reflect domains, environments, ownership and access boundaries?</p></article>
+<article><h3>Consumption control</h3><p>How will workloads be sized, monitored and governed so performance needs and cost expectations stay aligned?</p></article>
+</div>
+<p>These are design questions, not universal answers. The right choice depends on workload, scale, security requirements and operating model.</p>
+</section>
+
+<section class="section">
+<label>CHECK YOUR UNDERSTANDING</label>
+<h2>Can you explain it<br><em>in your own words?</em></h2>
+<div class="grid">
+<article><h3>What is storage responsible for?</h3><p>Persisting and managing the data layer.</p></article>
+<article><h3>What does a virtual warehouse provide?</h3><p>Compute resources for queries and supported workloads.</p></article>
+<article><h3>Why separate storage from compute?</h3><p>It gives you more flexibility to reason about workload resources, scaling, isolation and consumption independently of the stored data.</p></article>
+</div>
+</section>
+
+<section class="about">
+<label>OFFICIAL SOURCES · GO DEEPER</label>
+<h2>SS explains the ideas.<br><em>Snowflake documents the product.</em></h2>
+<p>Use these official references to validate product terminology, architecture and current behaviour. Feature details, limits and availability can change.</p>
+<p><a href="https://docs.snowflake.com/en/user-guide/intro-key-concepts">Snowflake key concepts and architecture ↗</a></p>
+<p><a href="https://docs.snowflake.com/en/user-guide/warehouses">Virtual warehouses ↗</a></p>
+<p><a href="https://docs.snowflake.com/en/user-guide/databases">Databases, tables and views ↗</a></p>
+<p><a href="https://docs.snowflake.com/en/user-guide/tables-micro-partitions">Tables and micro-partitions ↗</a></p>
+<p><a href="fundamentals.html">← Back to Fundamentals</a></p>
+</section>
+</main>
+<footer><img class="footer-logo" src="../assets/snowflake-simplified-logo.webp" alt="Snowflake Simplified"><span>Understand Snowflake. Make better decisions. Build with confidence.</span><a href="../index.html">Home</a></footer>
+<script defer src="../script.js"></script>
+</body>
+</html>
