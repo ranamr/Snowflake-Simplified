@@ -39,3 +39,7 @@ footer{font-size:13px}
 .brand{display:flex;align-items:center;gap:0}
 .brand-logo{display:block;width:auto;height:48px;max-width:260px;object-fit:contain}
 @media(max-width:600px){.brand-logo{height:42px;max-width:220px}}
+
+/* Footer brand logo */
+.footer-logo{display:block;width:auto;height:38px;max-width:220px;object-fit:contain}
+@media(max-width:600px){.footer-logo{height:32px;max-width:190px}}
