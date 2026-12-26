@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Understand Snowflake fundamentals through clear explanations, practical context and official documentation references.">
+<title>Snowflake Fundamentals | Snowflake Simplified</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<header>
+<a class="brand" href="../index.html"><img class="brand-logo" src="../assets/snowflake-simplified-logo.webp" alt="Snowflake Simplified"></a>
+<button id="menu">☰</button>
+<nav><a href="../index.html#explore">Explore</a><a href="../decisions/index.html">Decision Guides</a><a href="../index.html#build">Implementation</a></nav>
+</header>
+<main>
+<section class="hero">
+<div>
+<label>START HERE · LEARN SNOWFLAKE</label>
+<h1>Snowflake fundamentals.<br><em>Understand the platform.</em></h1>
+<p>A clear starting point for understanding Snowflake's architecture, data, compute and how the main pieces work together. SS explains the concepts in its own words and links to official Snowflake documentation for product details.</p>
+<a class="button" href="#topics">Explore fundamentals</a>
+<small>SS explanations are independent learning guidance, not official Snowflake documentation.</small>
+</div>
+<div class="art"><div class="orbit"></div><div class="core">❄<small>SNOWFLAKE<br>STORAGE · COMPUTE · SERVICES</small></div><aside class="float one">Storage<small>Persist data</small></aside><aside class="float two">Compute<small>Process queries</small></aside><aside class="float three">Cloud services<small>Coordinate platform</small></aside></div>
+</section>
+<section class="section" id="topics">
+<label>THE CORE CONCEPTS</label>
+<h2>Learn the building blocks.<br><em>Connect the ideas.</em></h2>
+<p class="intro">Start with the platform model, then explore the objects and services that make up a Snowflake solution. Product behaviour and detailed feature information should always be checked against the official sources linked below.</p>
+<div class="grid">
+<article><label>01 · PLATFORM</label><h3>What is Snowflake?</h3><p>A managed cloud data platform that brings together data storage, compute and cloud services. Understand the high-level model and the responsibilities of each layer.</p><b>Official source:</b><p><a href="https://docs.snowflake.com/en/user-guide/intro-key-concepts">Key concepts and architecture ↗</a></p></article>
+<article><label>02 · ARCHITECTURE</label><h3>Storage, compute & services</h3><p>Think of storage as the data layer, compute as the resources that process workloads and cloud services as the coordination and management layer.</p><b>Official source:</b><p><a href="https://docs.snowflake.com/en/user-guide/intro-key-concepts">Snowflake architecture ↗</a></p></article>
+<article><label>03 · ORGANISATION</label><h3>Databases, schemas & objects</h3><p>Understand the logical structure used to organise data and database objects. Object organisation also affects how teams manage ownership and access.</p><b>Official source:</b><p><a href="https://docs.snowflake.com/en/user-guide/databases">Databases, tables and views ↗</a></p></article>
+<article><label>04 · COMPUTE</label><h3>Virtual warehouses</h3><p>Warehouses provide compute for queries and other supported workloads. Size, runtime and workload choices influence performance and consumption.</p><b>Official source:</b><p><a href="https://docs.snowflake.com/en/user-guide/warehouses">Virtual warehouses ↗</a></p></article>
+<article><label>05 · STORAGE</label><h3>Tables & micro-partitions</h3><p>Snowflake manages table storage using micro-partitions and metadata. Understanding pruning helps explain how queries can avoid scanning unnecessary data.</p><b>Official sources:</b><p><a href="https://docs.snowflake.com/en/user-guide/tables-micro-partitions">Micro-partitions ↗</a><br><a href="https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions">Clustering and micro-partitions ↗</a></p></article>
+<article><label>06 · LIFECYCLE</label><h3>Working with data</h3><p>Follow the broad journey of organising, loading, querying, transforming and managing data in Snowflake.</p><b>Official source:</b><p><a href="https://docs.snowflake.com/en/user-guide/data-lifecycle">Data lifecycle overview ↗</a></p></article>
+<article><label>07 · INGESTION</label><h3>Getting data into Snowflake</h3><p>Snowflake supports multiple loading and ingestion approaches. The right pattern depends on data shape, latency, throughput and operational needs; SS will compare these in a dedicated decision guide.</p><b>Official source:</b><p><a href="https://docs.snowflake.com/en/user-guide/intro-key-concepts">Key concepts and ingestion overview ↗</a></p></article>
+<article><label>08 · ACCESS</label><h3>Connecting to Snowflake</h3><p>Explore the main ways people and applications connect, including Snowsight, developer tools, APIs, drivers and connectors.</p><b>Official source:</b><p><a href="https://docs.snowflake.com/en/user-guide/intro-key-concepts">Key concepts and connectivity ↗</a></p></article>
+<article><label>09 · CAPABILITIES</label><h3>What can Snowflake do?</h3><p>Use the platform overview as a map to data engineering, analytics, AI, applications and collaboration capabilities. Each area deserves its own deeper SS guide.</p><b>Official source:</b><p><a href="https://docs.snowflake.com/en/user-guide/intro-key-concepts">Snowflake key concepts ↗</a></p></article>
+</div>
+</section>
+<section class="dark">
+<div><label>THE SS APPROACH</label><h2>Understand first.<br><em>Choose with context.</em></h2><p>Official Snowflake documentation is our source of truth for supported behaviour and technical facts. SS adds original explanations, practical context, design choices and implementation guidance.</p><a class="button white" href="../index.html#explore">Explore more SS topics →</a></div>
+<div class="questions"><p>Understand — What is the capability?</p><p>Explore — How does it work and what does it depend on?</p><p>Decide — Which option fits the requirement?</p><p>Design and build — How do I apply it safely?</p><p>Validate and operate — How do I test, monitor and maintain it?</p></div>
+</section>
+<section class="about"><label>SOURCE & CONTENT STATUS</label><h2>Original SS guidance.<br><em>Official references included.</em></h2><p>This is an initial Fundamentals overview. It is not a complete Snowflake reference or exhaustive feature audit. Detailed syntax, limits, prerequisites and current feature availability must be verified in the linked official documentation before implementation.</p><p><a href="https://docs.snowflake.com/en/user-guide/intro-key-concepts">Start with Snowflake's official key concepts and architecture documentation ↗</a></p><p><a href="../SITEMAP.md">View the SS master sitemap ↗</a> · <a href="../DOC_COVERAGE_MAP.md">View the source coverage map ↗</a></p></section>
+</main>
+<footer><img class="footer-logo" src="../assets/snowflake-simplified-logo.webp" alt="Snowflake Simplified"><span>Understand Snowflake. Make better decisions. Build with confidence.</span><a href="../index.html">Home</a></footer>
+<script defer src="../script.js"></script>
+</body>
+</html>
