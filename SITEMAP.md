@@ -1,4 +1,4 @@
-# Snowflake Simplified (SSVI) — Master Sitemap & Content Blueprint
+# Snowflake Simplified (SS) — Master Sitemap & Content Blueprint
 
 **Purpose:** Build Snowflake Simplified as a Snowflake knowledge, architecture and decision platform—not a documentation copy site. Help readers move from understanding a concept to making an informed choice, implementing it and operating it safely.
 
@@ -231,7 +231,7 @@ Each guide should compare alternatives, constraints, trade-offs, risks and a rec
 - Preview vs GA vs deprecated feature status
 - What changed, why it matters and who should care
 - Architecture implications and adoption considerations
-- SSVI editorial backlog and duplicate-topic checks
+- SS editorial backlog and duplicate-topic checks
 - Source verification and last-reviewed date
 
 ## Standard drill-down model
@@ -245,7 +245,7 @@ Every subject should be navigable through these levels where appropriate:
 5. **Implement** — practical steps, SQL/configuration, prerequisites and examples
 6. **Validate** — tests, security checks, performance checks and expected outcomes
 7. **Operate** — monitoring, troubleshooting, cost, recovery and lifecycle
-8. **Reference** — official Snowflake sources, related SSVI pages and review date
+8. **Reference** — official Snowflake sources, related SS pages and review date
 
 ## Standard page template
 
@@ -271,7 +271,7 @@ Every subject should be navigable through these levels where appropriate:
 
 - Do not present paraphrased explanations as official Snowflake wording.
 - Link and cite official documentation for product facts, syntax, limits and feature behaviour.
-- Label SSVI analysis, recommendations and architecture opinions as SSVI guidance.
+- Label SS analysis, recommendations and architecture opinions as SS guidance.
 - Clearly indicate when examples are illustrative or synthetic.
 - Verify current availability and release status before publication.
 - Keep content original, practical and decision-oriented rather than reproducing documentation.
