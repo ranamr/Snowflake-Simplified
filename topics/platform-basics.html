@@ -34,8 +34,8 @@
 <article><label>02 · COMPUTE</label><h3>What processes the work</h3><p>Virtual warehouses provide compute for queries and many data workloads. Compute can be selected and managed separately from the data being stored.</p><p><b>Think:</b> Which workloads need resources and how should they run?</p></article>
 <article><label>03 · CLOUD SERVICES</label><h3>What coordinates the platform</h3><p>The cloud services layer supports platform coordination and management functions such as authentication, metadata, query optimisation and access control.</p><p><b>Think:</b> How does the platform manage and coordinate activity?</p></article>
 </div>
-<div class="ss-diagram" role="img" aria-label="Snowflake architecture model: cloud services coordinate compute and storage; virtual warehouses process queries against managed data storage.">
-<div class="diagram-heading">SNOWFLAKE PLATFORM · CONCEPTUAL VIEW</div>
+<div class="ss-diagram" role="img" aria-label="Visual diagram of Snowflake cloud services, compute and storage architecture.">
+<div class="diagram-heading">SNOWFLAKE PLATFORM · VISUAL ARCHITECTURE</div><img class="architecture-image" src="../assets/platform-architecture.svg" alt="Diagram: cloud services coordinate virtual warehouses and managed storage. Compute processes data held in storage.">
 <div class="diagram-layer services"><strong>Cloud Services</strong><span>Authentication · Metadata · Optimisation · Coordination</span></div>
 <div class="diagram-connect">Coordinates platform activity ↕</div>
 <div class="diagram-row"><div class="diagram-layer compute"><strong>Compute</strong><span>Virtual warehouses</span><small>Queries · ETL · Workloads</small></div><div class="diagram-layer storage"><strong>Storage</strong><span>Managed data</span><small>Tables · Micro-partitions</small></div></div>
