@@ -8,13 +8,16 @@ SS is not a copy of Snowflake documentation and is not an alternative source of 
 ## Core principle
 **Snowflake documentation tells us what the product supports. SS helps readers understand it, decide how to use it, design a solution and implement it well.**
 
-## Coverage ambition: guides, tutorials and drills
-SS aims to build a broad, navigable learning and practical guidance layer across the subjects covered by Snowflake's official Guides, tutorials, hands-on drills and relevant documentation—not only a limited set of overview articles.
-- Maintain a coverage inventory mapped to official Snowflake guide and tutorial topics, including source URLs, SS page/learning path, coverage status and gaps.
-- Use Snowflake's official content taxonomy as a discovery and coverage reference, but retain SS's own taxonomy, explanations, navigation and learning sequence.
-- For each relevant subject, provide an SS learning path that may include concept explanation, decision criteria, implementation walkthrough, hands-on exercise/drill, architecture context, validation and operations.
-- Do not reproduce official guides verbatim or imply SS content is official. Link to official material where it is the best hands-on procedure, product reference or source of truth.
-- Prioritise systematic coverage and clear navigation. Mark topics as planned, mapped, drafted, verified or published so visitors can distinguish coverage from work in progress.
+## The SS value principle — for every topic
+Keep the approach simple and consistent. Whatever the Snowflake topic, SS should help readers:
+- **Understand:** What is it, in plain language, and why does it matter?
+- **Decide:** When should I use it, what alternatives exist and what trade-offs matter?
+- **Do:** How do I get started or apply it in practice?
+- **Design well:** What architecture, security, governance, performance, cost or operational considerations are relevant?
+- **Avoid pitfalls:** What common mistakes, limitations or questions should I watch for?
+- **Go deeper:** Where is the official Snowflake source and what related SS topic should I explore next?
+
+Not every topic needs a long article or every element. Use only the depth and structure that genuinely help the reader. The goal is useful clarity, not a checklist or documentation catalogue.
 
 ## Source of truth and accuracy
 - Use official Snowflake documentation as the primary source for product behaviour, supported features, syntax, limits, prerequisites and release status.
@@ -30,7 +33,7 @@ SS aims to build a broad, navigable learning and practical guidance layer across
 - Summarise and explain; quote only when necessary, with attribution and a link.
 - Add value through context, examples, diagrams, comparisons, decision criteria and implementation guidance.
 
-## SS learning and delivery path
+## Learning progression
 Organise content to help readers progress through:
 **Understand → Explore → Decide → Design → Implement → Validate → Operate → Reference**
 
@@ -54,24 +57,14 @@ Where relevant, SS content should cover:
 
 ## Content maintenance
 - Include official source links on technical topic pages.
-- Record a last-reviewed or last-verified date where practical.
+- Include a last-reviewed or last-verified date where practical.
 - Recheck volatile details such as previews, availability, syntax, limits, pricing and feature behaviour.
 - Update or flag content when the official source changes; do not silently leave outdated guidance presented as current.
 
-## Standard SS page approach
-When appropriate, a topic page should include:
-1. A plain-English overview
-2. What it is and why it matters
-3. When it is useful and when it may not be
-4. How it works, with a diagram or example where helpful
-5. Relevant architecture patterns and choices
-6. Practical implementation guidance
-7. Security, governance, performance and cost considerations
-8. Validation, operations and troubleshooting
-9. Common pitfalls and FAQs
-10. Official Snowflake references and related SS topics
+## Flexible topic structure
+A topic page may include a plain-English overview, use cases, examples, diagrams, choices, implementation steps, security and governance, cost and performance, validation, operations, pitfalls, FAQs and official references.
 
-This is a flexible guide, not a mandatory checklist for every page.
+This is a flexible guide, not a mandatory checklist. A short concept may need only a clear explanation and a useful example. A complex enterprise topic may need a deeper guide or learning path.
 
 ## Editorial quality check
 Before publishing, ask:
@@ -79,8 +72,8 @@ Before publishing, ask:
 - Is it written in SS's own words rather than copied from the docs?
 - Have facts, interpretation and recommendations been clearly distinguished?
 - Does it help the reader understand, decide or do something practical?
-- Are trade-offs, prerequisites and important limitations included?
+- Is the depth appropriate to the topic and audience?
 - Are official references linked and the content reviewable over time?
 
 ## Short version
-**Use Snowflake documentation for truth. Use SS principles for explanation, decisions and practical guidance. Keep the content original, useful, clearly attributed and technically accurate.**
+**For every Snowflake topic: make it easier to understand, easier to decide and easier to apply. Use official Snowflake documentation for truth. Use SS principles for clear explanation and practical value. Keep it original, useful and technically accurate.**
