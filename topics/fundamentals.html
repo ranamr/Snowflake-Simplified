@@ -24,34 +24,22 @@
 </div>
 <div class="art"><div class="orbit"></div><div class="core">❄<small>SNOWFLAKE<br>STORAGE · COMPUTE · SERVICES</small></div><aside class="float one">Storage<small>Persist data</small></aside><aside class="float two">Compute<small>Process queries</small></aside><aside class="float three">Cloud services<small>Coordinate platform</small></aside></div>
 </section>
-<section class="section" id="topics">
-<div class="learning-start"><label>YOUR NEXT STEP</label><h2>Begin with one lesson.<br><em>Then follow the sequence.</em></h2><p>You don’t need to read everything at once. Start with the platform mental model, then use the next lesson link at the bottom of each page.</p><a class="button" href="platform-basics.html">Start Platform Basics →</a></div>
-<label>LEARNING TOPICS · JUMP IN WHEN YOU NEED</label>
-<h2>Learn the building blocks.<br><em>Connect the ideas.</em></h2>
-<p class="intro">Use these topic areas as a learning map alongside Snowflake’s official User Guides. SS adds plain-language explanations, decision context and practical design guidance. Follow official links for product steps and current technical details.</p>
-<div class="grid">
-<article><label>01 · PLATFORM</label><h3>What is Snowflake?</h3><p>A managed cloud data platform that brings together data storage, compute and cloud services. Understand the high-level model and the responsibilities of each layer.</p><b>SS learning guide:</b><p><a href="platform-basics.html">Start with Snowflake platform basics ↗</a></p><b>Official source:</b><p><a href="https://docs.snowflake.com/en/user-guide/intro-key-concepts">Key concepts and architecture ↗</a></p></article>
-<article><label>02 · ARCHITECTURE</label><h3>Storage, compute & services</h3><p>Think of storage as the data layer, compute as the resources that process workloads and cloud services as the coordination and management layer.</p><b>SS learning guide:</b><p><a href="snowflake-architecture.html">Explore architecture through the five-stage journey ↗</a></p><b>Official source:</b><p><a href="https://docs.snowflake.com/en/user-guide/intro-key-concepts">Snowflake architecture ↗</a></p></article>
-<article><label>03 · ORGANISATION</label><h3>Databases, schemas & objects</h3><p>Understand the logical structure used to organise data and database objects. Object organisation also affects how teams manage ownership and access.</p><b>Official source:</b><p><a href="https://docs.snowflake.com/en/user-guide/databases">Databases, tables and views ↗</a></p></article>
-<article><label>04 · COMPUTE</label><h3>Virtual warehouses</h3><p>Warehouses provide compute for queries and other supported workloads. Size, runtime and workload choices influence performance and consumption.</p><b>Official source:</b><p><a href="https://docs.snowflake.com/en/user-guide/warehouses">Virtual warehouses ↗</a></p></article>
-<article><label>05 · STORAGE</label><h3>Tables & micro-partitions</h3><p>Snowflake manages table storage using micro-partitions and metadata. Understanding pruning helps explain how queries can avoid scanning unnecessary data.</p><b>Official sources:</b><p><a href="https://docs.snowflake.com/en/user-guide/tables-micro-partitions">Micro-partitions ↗</a><br><a href="https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions">Clustering and micro-partitions ↗</a></p></article>
-<article><label>06 · LIFECYCLE</label><h3>Working with data</h3><p>Follow the broad journey of organising, loading, querying, transforming and managing data in Snowflake.</p><b>Official source:</b><p><a href="https://docs.snowflake.com/en/user-guide/data-lifecycle">Data lifecycle overview ↗</a></p></article>
-<article><label>07 · INGESTION</label><h3>Getting data into Snowflake</h3><p>Snowflake supports multiple loading and ingestion approaches. The right pattern depends on data shape, latency, throughput and operational needs; SS will compare these in a dedicated decision guide.</p><b>Official source:</b><p><a href="https://docs.snowflake.com/en/user-guide/data-load-overview">Data loading overview ↗</a></p></article>
-<article><label>08 · ACCESS</label><h3>Connecting to Snowflake</h3><p>Explore the main ways people and applications connect, including Snowsight, developer tools, APIs, drivers and connectors.</p><b>Official source:</b><p><a href="https://docs.snowflake.com/en/guides">Connecting to Snowflake guides ↗</a></p></article>
-<article><label>09 · CAPABILITIES</label><h3>What can Snowflake do?</h3><p>Use the platform overview as a map to data engineering, analytics, AI, applications and collaboration capabilities. Each area deserves its own deeper SS guide.</p><b>Official source:</b><p><a href="https://docs.snowflake.com/en/guides">Snowflake User Guides ↗</a></p></article>
+<section class="section" id="lessons">
+<label>SNOWFLAKE FUNDAMENTALS · LESSONS</label>
+<h2>Learn in a clear sequence.<br><em>One concept at a time.</em></h2>
+<p class="intro">Start at Lesson 1 and move through the list in order. Each lesson explains the topic, why it matters, practical examples and the decisions or design considerations to keep in mind. Official Snowflake sources are included for technical reference.</p>
+<div class="lesson-list">
+<a class="lesson-card" href="platform-basics.html"><span class="lesson-number">01</span><div><label>START HERE</label><h3>Snowflake Platform Basics</h3><p>Understand storage, compute and cloud services—and how the main platform components fit together.</p></div><b>Start lesson →</b></a>
+<a class="lesson-card" href="snowflake-architecture.html"><span class="lesson-number">02</span><div><label>PLATFORM DESIGN</label><h3>Snowflake Architecture</h3><p>Explore the architecture, its design principles and how to think about platform patterns.</p></div><b>Open lesson →</b></a>
+<a class="lesson-card" href="#lesson-03"><span class="lesson-number">03</span><div><label>DATA ORGANISATION</label><h3>Databases, Schemas & Objects</h3><p>Learn how Snowflake objects are organised and how structure supports ownership and access.</p></div><b>Coming next</b></a>
+<a class="lesson-card" href="#lesson-04"><span class="lesson-number">04</span><div><label>COMPUTE</label><h3>Virtual Warehouses</h3><p>Understand compute, sizing, workload isolation, performance and consumption choices.</p></div><b>Coming next</b></a>
+<a class="lesson-card" href="#lesson-05"><span class="lesson-number">05</span><div><label>STORAGE</label><h3>Tables & Micro-partitions</h3><p>Explore table storage, pruning, clustering concepts and query efficiency.</p></div><b>Coming next</b></a>
+<a class="lesson-card" href="#lesson-06"><span class="lesson-number">06</span><div><label>DATA LIFECYCLE</label><h3>Working with Data</h3><p>Understand the journey from organising and querying data to transforming and managing it.</p></div><b>Coming next</b></a>
+<a class="lesson-card" href="#lesson-07"><span class="lesson-number">07</span><div><label>INGESTION</label><h3>Getting Data into Snowflake</h3><p>Explore loading and ingestion patterns and the decisions that influence the right approach.</p></div><b>Coming next</b></a>
+<a class="lesson-card" href="#lesson-08"><span class="lesson-number">08</span><div><label>CONNECTIVITY</label><h3>Connecting to Snowflake</h3><p>Learn how people, tools and applications connect through interfaces, drivers and APIs.</p></div><b>Coming next</b></a>
+<a class="lesson-card" href="#lesson-09"><span class="lesson-number">09</span><div><label>PLATFORM CAPABILITIES</label><h3>What Can Snowflake Do?</h3><p>Build a map of analytics, data engineering, AI, applications and other platform capabilities.</p></div><b>Coming next</b></a>
 </div>
-</section>
-<section class="section" id="learning-journey">
-<label>HOW SS GUIDES YOU THROUGH EACH TOPIC</label>
-<h2>Learn the concept.<br><em>Make a decision. Put it into practice.</em></h2>
-<p class="intro">Every topic should follow a consistent journey—from understanding the technology to applying it in real enterprise environments and validating it against official sources.</p>
-<div class="grid">
-<article><label>01 · UNDERSTAND</label><h3>Understand the concept</h3><p>What it is, why it exists and how Snowflake works. Start with a clear explanation before diving into implementation detail.</p></article>
-<article><label>02 · DECIDE</label><h3>Make the right decision</h3><p>Explore options, comparisons, trade-offs and recommendations. Understand when a pattern fits and when it does not.</p></article>
-<article><label>03 · IMPLEMENT</label><h3>Implement it</h3><p>Practical steps, configuration, examples and reusable patterns to help turn the concept into working solutions.</p></article>
-<article><label>04 · ARCHITECT</label><h3>Think like an architect</h3><p>Enterprise scenarios, scalability, governance, security and operational implications—not just how to make a feature work.</p></article>
-<article><label>05 · REFERENCE</label><h3>Explore official sources</h3><p>Snowflake documentation, release notes and technical references. Official sources remain the authority for supported behaviour and current product details.</p></article>
-</div>
+<p class="lesson-note">Lessons marked “Coming next” are planned in the learning sequence; they are not yet published as full lesson pages.</p>
 </section>
 <section class="about">
 <label>OFFICIAL LEARNING MAP</label>
