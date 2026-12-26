@@ -8,6 +8,14 @@ SS is not a copy of Snowflake documentation and is not an alternative source of 
 ## Core principle
 **Snowflake documentation tells us what the product supports. SS helps readers understand it, decide how to use it, design a solution and implement it well.**
 
+## Coverage ambition: guides, tutorials and drills
+SS aims to build a broad, navigable learning and practical guidance layer across the subjects covered by Snowflake's official Guides, tutorials, hands-on drills and relevant documentation—not only a limited set of overview articles.
+- Maintain a coverage inventory mapped to official Snowflake guide and tutorial topics, including source URLs, SS page/learning path, coverage status and gaps.
+- Use Snowflake's official content taxonomy as a discovery and coverage reference, but retain SS's own taxonomy, explanations, navigation and learning sequence.
+- For each relevant subject, provide an SS learning path that may include concept explanation, decision criteria, implementation walkthrough, hands-on exercise/drill, architecture context, validation and operations.
+- Do not reproduce official guides verbatim or imply SS content is official. Link to official material where it is the best hands-on procedure, product reference or source of truth.
+- Prioritise systematic coverage and clear navigation. Mark topics as planned, mapped, drafted, verified or published so visitors can distinguish coverage from work in progress.
+
 ## Source of truth and accuracy
 - Use official Snowflake documentation as the primary source for product behaviour, supported features, syntax, limits, prerequisites and release status.
 - Link to the relevant official documentation so readers can verify details and continue learning.
