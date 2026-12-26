@@ -22,11 +22,12 @@ For each sitemap topic, record:
 - **Needs update:** A source, feature status or content claim has changed or requires revalidation.
 
 ## Coverage register
-The following is an initial tracking register based on the SS sitemap. It is not yet a completed audit of Snowflake documentation.
+
+The register below is an initial view. Only the Fundamentals section has begun detailed source mapping; the other sections remain high-level placeholders pending review.
 
 | SS sitemap area | Official Snowflake source mapping | SS-specific value to add | Status |
 |---|---|---|---|
-| Snowflake Fundamentals | To map against official platform overview, architecture and core concepts docs | Simplified mental models, terminology and concept relationships | Not reviewed |
+| Snowflake Fundamentals | See detailed mapping below | Simplified mental models, terminology and concept relationships | Source mapped — initial pass |
 | Architecture & Design | To map against architecture, account, data design, replication and sharing docs | Enterprise reference patterns, design choices and trade-offs | Not reviewed |
 | Data Engineering | To map against ingestion, loading, streaming, transformation and pipeline docs | End-to-end patterns, reliability, replay and implementation decisions | Not reviewed |
 | Security & Governance | To map against security, access control, authentication, policies and governance docs | Practical RBAC blueprints, least privilege and enterprise controls | Not reviewed |
@@ -41,8 +42,32 @@ The following is an initial tracking register based on the SS sitemap. It is not
 | Implementation Playbooks | Map every procedure and technical step to official docs where applicable | Sequenced implementation, testing, security, rollback and operations | Not reviewed |
 | Documentation & Release Radar | Official docs directory and release notes | Plain-language impact analysis, relevance and adoption guidance | Not reviewed |
 
+## 1. Snowflake Fundamentals — initial official source mapping
+
+This is an initial source map, not a claim that every Fundamentals subtopic has been exhaustively audited. Links point to official Snowflake documentation. SS page groupings and learning sequence remain our own.
+
+| SS subtopic | Official source | What the source supports | SS coverage gap / value-add | Status |
+|---|---|---|---|---|
+| Snowflake platform overview | [Key concepts and architecture](https://docs.snowflake.com/en/user-guide/intro-key-concepts) | Snowflake as a managed cloud data platform; broad capability and platform context | Explain the platform in plain language, define who manages what and introduce a simple mental model | Source mapped |
+| Core architecture | [Key concepts and architecture](https://docs.snowflake.com/en/user-guide/intro-key-concepts) | Storage, compute and cloud services layers; high-level architecture | Original diagram, request/query flow and implications for enterprise design | Source mapped |
+| Storage and table foundations | [Databases, Tables & Views](https://docs.snowflake.com/en/user-guide/databases) | Database/schema organisation and table/view concepts | Clarify logical organisation vs physical storage and when each object is used | Source mapped |
+| Databases and schemas | [Database, schema & share DDL](https://docs.snowflake.com/en/sql-reference/ddl-database) | Database and schema definitions, namespace and management commands | Practical naming, ownership and environment design; these are SS guidance and need their own decision criteria | Source mapped |
+| Virtual warehouses and compute | [Virtual warehouses](https://docs.snowflake.com/en/user-guide/warehouses) | Warehouse role as compute cluster, supported workload operations and credit consumption while running | Explain compute/storage separation, sizing, workload isolation and cost implications in practical terms | Source mapped |
+| Micro-partitions and physical table structure | [Understanding Snowflake Table Structures](https://docs.snowflake.com/en/user-guide/tables-micro-partitions) and [Micro-partitions & Data Clustering](https://docs.snowflake.com/en/user-guide/tables-clustering-micropartitions) | Automatic micro-partitioning, metadata, columnar storage and pruning concepts | Visualise logical-to-physical layout, explain pruning and clarify when clustering choices need consideration | Source mapped |
+| Data types and workload breadth | [Key concepts and architecture](https://docs.snowflake.com/en/user-guide/intro-key-concepts) | Structured, semi-structured and unstructured data; table types including Snowflake, Iceberg and Hybrid tables | Compare use cases carefully and route detailed table-type guidance to dedicated SS pages | Source mapped |
+| Data lifecycle | [Overview of the data lifecycle](https://docs.snowflake.com/en/user-guide/data-lifecycle) | Organising, storing, querying, modifying and removing data; common SQL lifecycle | Build a beginner-to-enterprise lifecycle walkthrough with practical examples | Source mapped |
+| Data ingestion overview | [Key concepts and architecture](https://docs.snowflake.com/en/user-guide/intro-key-concepts) | High-level ingestion choices including COPY INTO, Snowpipe, Snowpipe Streaming and Openflow connectors | Add a decision tree by latency, volume, file/row model, operations and cost; detailed comparison needs feature-specific sources | Source mapped |
+| Ways to connect and work with Snowflake | [Key concepts and architecture](https://docs.snowflake.com/en/user-guide/intro-key-concepts) | Snowsight, CLI, APIs, drivers and connectors at a high level | Explain connection choices by persona, automation need and application pattern | Source mapped |
+| Platform capabilities overview | [Key concepts and architecture](https://docs.snowflake.com/en/user-guide/intro-key-concepts) | Broad areas such as data engineering, analytics, AI/ML, applications and collaboration | Create SS capability map and link each capability to its own verified deep-dive page | Source mapped |
+
+### Initial findings and follow-up gaps
+- The official key-concepts page provides a useful overview across architecture, data, compute, ingestion and connectivity. It is not a substitute for detailed feature documentation.
+- SS should split broad overview concepts into focused learning pages and link readers to deeper official sources.
+- Detailed comparisons (for example, ingestion methods, table types, warehouse options and environment/account design) need additional official source pages before SS writes technical recommendations.
+- This is an initial mapping. The pages linked above should be revisited as SS drafts content and checks feature status, prerequisites, limitations and exact behaviour.
+
 ## Important scope note
-This register gives us a method and initial coverage view. It does **not** claim that every listed subject has already been checked against official Snowflake documentation, nor that the sitemap is exhaustive. Detailed source mapping and coverage verification must be performed topic by topic using current official sources.
+This register gives us a method and an initial coverage view. It does **not** claim that every listed subject has already been checked against official Snowflake documentation, nor that the sitemap is exhaustive. Detailed source mapping and coverage verification must be performed topic by topic using current official sources.
 
 ## Working workflow
 1. Take one SS sitemap area at a time.
