@@ -18,3 +18,19 @@ nav{color:#c0c8d3}nav a:hover{color:var(--brand-blue)}
 .about{background:#0b0e13;color:#f7f9fc;border-color:#222832}.about p{color:#aeb8c7}.about h2 em{color:var(--brand-blue)}
 footer{background:#050608;border-color:#222832;color:#aeb8c7}footer b{color:#f7f9fc}
 @media(max-width:600px){nav{background:#050608;border-color:#222832}}
+
+/* Readability improvements: larger, comfortable typography */
+body{font-size:18px;line-height:1.7}
+nav{font-size:16px;gap:25px}
+.hero p,.intro{font-size:18px;line-height:1.8}
+.hero small{font-size:13px}
+label{font-size:12px;letter-spacing:1.4px}
+.button{font-size:15px}
+.bar{font-size:14px}.bar span{font-size:11px}
+.grid h3{font-size:22px}
+.grid p{font-size:17px;line-height:1.75}
+.grid b{font-size:14px}
+.dark p,.about p{font-size:17px;line-height:1.8}
+.questions p{font-size:17px;line-height:1.75}
+footer{font-size:13px}
+@media(max-width:600px){nav{font-size:17px}.hero p,.intro{font-size:17px}.grid p,.dark p,.about p,.questions p{font-size:16px}}
