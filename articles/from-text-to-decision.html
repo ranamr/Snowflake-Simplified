@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="How Snowflake Decision can turn unstructured customer information into structured, actionable business assessments inside banking data pipelines.">
+<title>From Text to Decision | Snowflake;Simplified</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.article-page{background:#050608;color:#f7f9fc;min-height:100vh}
+.article-header{max-width:980px;margin:auto;padding:28px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #202b39}
+.article-header a{color:#d9e8f8;text-decoration:none}
+.article-header .brand{font-weight:700;color:#f7f9fc}
+.article-main{max-width:850px;margin:0 auto;padding:62px 24px 90px}
+.article-kicker{color:#29a9f5;text-transform:uppercase;letter-spacing:1.8px;font-size:12px;font-weight:700}
+.article-main h1{font-size:clamp(34px,5vw,54px);line-height:1.12;letter-spacing:-1.4px;margin:18px 0}
+.article-deck{font-size:20px;line-height:1.65;color:#aeb8c7;max-width:760px}
+.article-meta{font-size:13px;color:#8192a8;margin:24px 0 38px}
+.article-main h2{font-size:27px;margin:46px 0 15px;line-height:1.3}
+.article-main h3{font-size:19px;margin:30px 0 12px}
+.article-main p,.article-main li{font-size:16px;line-height:1.85;color:#c2ccda}
+.article-main ul,.article-main ol{padding-left:25px}
+.article-main code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#8bd2ff}
+.article-main pre{background:#0c1420;border:1px solid #24374c;border-radius:10px;padding:20px;overflow:auto;color:#c9e6ff;line-height:1.65;font-size:13px}
+.article-callout{border-left:3px solid #29a9f5;padding:16px 22px;margin:28px 0;background:#0b111b;color:#d8e8f8}
+.article-diagram{margin:32px 0;padding:28px 20px;border:1px solid #26364a;border-radius:12px;background:linear-gradient(135deg,#0b111b,#0a1725);display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;text-align:center}
+.article-diagram span{padding:14px 18px;border:1px solid #2c4c6b;border-radius:8px;color:#dceeff;background:#101f30;font-weight:600}
+.article-diagram b{color:#29a9f5;font-size:22px}
+.article-footer{border-top:1px solid #202b39;padding:30px 24px;text-align:center;color:#8393a7;font-size:13px}
+.article-footer a{color:#29a9f5;text-decoration:none}
+@media(max-width:600px){.article-main{padding-top:42px}.article-main h2{font-size:24px}.article-main pre{font-size:12px}}
+</style>
+</head>
+<body class="article-page">
+<header class="article-header"><a class="brand" href="../index.html">❄ Snowflake;Simplified</a><a href="https://medium.com/@manoj.rana/from-text-to-decision-bringing-intelligence-into-banking-data-pipelines-be07fe36f314" target="_blank" rel="noopener noreferrer">Read on Medium ↗</a></header>
+<main class="article-main">
+<div class="article-kicker">Snowflake AI · Data Engineering · Banking</div>
+<h1>From Text to Decision: Bringing Intelligence into Banking Data Pipelines</h1>
+<p class="article-deck">How Snowflake Decision can turn unstructured customer information into structured, actionable business assessments.</p>
+<div class="article-meta">By Manoj Rana · 5 min read · Originally published on Medium</div>
+
+<p>A customer writes: “I don’t recognise this card payment. I never made this purchase.”</p>
+<p>For a bank, this is more than a customer message. It could be a potential fraud case that needs investigation.</p>
+<p>But how does a data platform understand the message, classify it and make it available to downstream systems?</p>
+<p>Traditionally, banks rely on SQL rules, keyword matching, external AI services or manual investigation to interpret unstructured information.</p>
+<p>What if we could bring this capability directly into the data pipeline?</p>
+<p>This is where <strong>Snowflake Decision</strong> becomes interesting.</p>
+
+<h2>1. The problem: Data is structured, but customer language isn’t</h2>
+<p>Imagine a bank receiving thousands of customer disputes every day. All are disputes, but each may require a different operational response.</p>
+<p>A traditional SQL implementation might look for predefined keywords:</p>
+<pre><code>CASE
+    WHEN LOWER(DISPUTE_DESCRIPTION) LIKE '%charged twice%'
+        THEN 'DUPLICATE_TRANSACTION'
+    WHEN LOWER(DISPUTE_DESCRIPTION) LIKE '%atm%'
+        THEN 'CASH_WITHDRAWAL'
+    WHEN LOWER(DISPUTE_DESCRIPTION) LIKE '%fraud%'
+        THEN 'CARD_FRAUD'
+    ELSE 'OTHER'
+END AS DISPUTE_TYPE</code></pre>
+<p>This works for known patterns. But what happens when a customer says: “The amount was deducted two times, but the shop only received one payment.” The underlying problem is the same, but the wording is different.</p>
+<p>As variations increase, rules become harder to maintain. Unmatched cases may require manual investigation or another AI service.</p>
+<div class="article-callout">The challenge isn’t collecting the data. It is understanding what the data means.</div>
+
+<h2>2. Introducing Snowflake Decision: From text to structured assessments</h2>
+<p>Snowflake Decision is a purpose-built model available through Snowflake Cortex AI for high-volume classification, scoring and decisioning.</p>
+<p>Instead of building rules for every possible variation in customer language, we define the business questions and assessment criteria.</p>
+<p>For our banking example, we might ask:</p>
+<ul><li>What type of dispute is this?</li><li>How urgently should it be handled?</li><li>How confident is the assessment?</li></ul>
+<p>Snowflake Decision supports choice, score and yes/no assessment types. The result is structured information that downstream SQL and applications can consume.</p>
+<p>The important distinction: we are not asking the model to write a response to the customer. We are asking it to assess the information against defined business criteria.</p>
+
+<h2>3. Where does it fit in the Medallion Architecture?</h2>
+<p>The interesting part is that we don’t need to redesign our existing data platform. We introduce decision intelligence into the Silver layer.</p>
+<div class="article-diagram"><span>BRONZE<br><small>Capture raw messages</small></span><b>→</b><span>SILVER<br><small>Enrich &amp; assess</small></span><b>→</b><span>GOLD<br><small>Publish data products</small></span></div>
+<h3>Bronze — Capture</h3><p>Ingest raw transactions, customer complaints, digital banking interactions and supporting documents.</p>
+<h3>Silver — Enrich and assess</h3><p>Standardise the data, bring related records together and use Snowflake Decision to assess unstructured customer descriptions. This is where text becomes structured decision information.</p>
+<h3>Gold — Publish</h3><p>Publish decision-enriched data products containing dispute classification, urgency, confidence and operational context. These can be consumed by case-management applications, operational dashboards and downstream workflows.</p>
+<p>The Medallion Architecture remains unchanged. The intelligence within the Silver layer evolves.</p>
+
+<h2>4. Let’s implement it in Snowflake</h2>
+<p>Consider the customer message: “I don’t recognise this card payment. I never made this purchase.” Assume our Bronze ingestion and Silver standardisation processes have already populated a table called <code>SILVER_DISPUTES</code>.</p>
+<h3>Step 1 — Prepare the input</h3>
+<pre><code>CREATE OR REPLACE TEMP TABLE SILVER_DISPUTES AS
+SELECT *
+FROM VALUES
+(
+    'DSP1001',
+    'I do not recognise this card payment. I never made this purchase.'
+)
+AS T(DISPUTE_ID, DISPUTE_DESCRIPTION);</code></pre>
+<h3>Step 2 — Ask Snowflake Decision to assess the dispute</h3>
+<p>We want to classify the dispute and assess its urgency in a single request.</p>
+<pre><code>CREATE OR REPLACE TEMP TABLE DISPUTE_ASSESSMENTS AS
+SELECT
+    DISPUTE_ID,
+    DISPUTE_DESCRIPTION,
+    AI_COMPLETE(
+        model =&gt; 'snowflake-decision',
+        prompt =&gt; TO_JSON({
+            'state': DISPUTE_DESCRIPTION,
+            'questions': {
+                'dispute_type': {
+                    'type': 'choice',
+                    'instructions': 'Classify the customer dispute',
+                    'criteria': {
+                        'duplicate_transaction':
+                            'Customer reports being charged more than once',
+                        'card_fraud':
+                            'Customer reports an unauthorised card transaction',
+                        'cash_withdrawal':
+                            'Customer reports an ATM cash withdrawal issue',
+                        'merchant_dispute':
+                            'Customer disputes a purchase or merchant transaction',
+                        'other':
+                            'Other dispute types'
+                    }
+                },
+                'urgency': {
+                    'type': 'score',
+                    'instructions': 'Assess operational urgency',
+                    'criteria': [
+                        'Normal processing',
+                        'Requires priority attention',
+                        'Requires immediate review'
+                    ]
+                }
+            }
+        })
+    ) AS ASSESSMENT
+FROM SILVER_DISPUTES;</code></pre>
+<p>We provided the customer message as the state and defined the questions and criteria we want assessed. Snowflake Decision returns structured answers rather than requiring us to interpret a free-form paragraph.</p>
+<h3>Step 3 — Convert the assessment into business data</h3>
+<p>Now we extract the answers and apply the bank’s operational rules.</p>
+<pre><code>CREATE OR REPLACE TEMP TABLE GOLD_DISPUTE_CASES AS
+SELECT
+    DISPUTE_ID,
+    DISPUTE_DESCRIPTION,
+    ASSESSMENT:answers:dispute_type:choice::STRING
+        AS DISPUTE_TYPE,
+    ASSESSMENT:answers:dispute_type:confidence::FLOAT
+        AS CLASSIFICATION_CONFIDENCE,
+    ASSESSMENT:answers:urgency:score::FLOAT
+        AS URGENCY_SCORE,
+    ASSESSMENT:answers:urgency:confidence::FLOAT
+        AS URGENCY_CONFIDENCE,
+    CASE
+        WHEN ASSESSMENT:answers:dispute_type:confidence::FLOAT &lt; 0.70
+            THEN 'MANUAL_REVIEW'
+        WHEN ASSESSMENT:answers:urgency:score::FLOAT &gt;= 1.50
+            THEN 'PRIORITY_INVESTIGATION'
+        ELSE 'STANDARD_PROCESSING'
+    END AS PROCESSING_QUEUE
+FROM DISPUTE_ASSESSMENTS;</code></pre>
+<p>The confidence and urgency thresholds are illustrative bank-defined rules, not Snowflake defaults. They must be calibrated and validated before production use.</p>
+<h3>Step 4 — Publish the Gold data product</h3>
+<pre><code>SELECT
+    DISPUTE_ID,
+    DISPUTE_TYPE,
+    CLASSIFICATION_CONFIDENCE,
+    URGENCY_SCORE,
+    URGENCY_CONFIDENCE,
+    PROCESSING_QUEUE
+FROM GOLD_DISPUTE_CASES;</code></pre>
+<p>For our example, the expected business interpretation could be a card-fraud classification, immediate-review urgency and an appropriate confidence score. These are illustrative outcomes, not actual model responses.</p>
+<p>The Gold data product can now be consumed by the bank’s case-management platform and operational reporting processes.</p>
+<div class="article-callout">The bank’s approved business rules and investigation procedures still determine the actual action. Snowflake Decision does not independently establish fraud or approve a refund.</div>
+
+<h2>5. What value does this bring?</h2>
+<p>Let’s compare the approaches. The value is not simply introducing another AI model. It is the opportunity to:</p>
+<ul><li>Reduce the need to maintain increasingly complex keyword rules.</li><li>Enrich Silver-layer data with structured assessments.</li><li>Create reusable decision-enriched Gold data products.</li><li>Prioritise operational cases.</li><li>Direct uncertain assessments to human review.</li></ul>
+<p>Snowflake Decision is not a replacement for SQL, traditional fraud models, rules engines or general-purpose LLMs. Each has a different role.</p>
+<p>The opportunity is to use the right capability for the right task.</p>
+
+<h2>6. The bigger picture</h2>
+<p>The Medallion Architecture has helped banks build trusted data platforms. But the next opportunity is to make those platforms more capable of understanding the information flowing through them.</p>
+<div class="article-diagram"><span>TEXT<br><small>“I don't recognise this card payment.”</small></span><b>→</b><span>DECISION<br><small>Type · Urgency · Confidence</small></span><b>→</b><span>ACTION<br><small>Route for review</small></span></div>
+<p>That is the value of Snowflake Decision. It turns unstructured information into structured assessments that existing data products and business applications can use.</p>
+<p><strong>Bronze captures. Silver enriches. Gold serves. And Snowflake Decision helps bridge the gap between text and action.</strong></p>
+<div class="article-callout">This article is for educational purposes. Business examples and expected outcomes are illustrative; validate model behaviour, thresholds and operational controls in your own Snowflake environment before production use.</div>
+</main>
+<footer class="article-footer">Snowflake;Simplified · <a href="https://medium.com/@manoj.rana/from-text-to-decision-bringing-intelligence-into-banking-data-pipelines-be07fe36f314" target="_blank" rel="noopener noreferrer">View original article on Medium ↗</a> · <a href="../index.html">Back to Snowflake;Simplified</a></footer>
+</body>
+</html>
