@@ -134,13 +134,14 @@
 
 .ecadf-feature{display:block;text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s}.ecadf-feature:hover{border-color:#29a9f5;transform:translateY(-3px)}.ecadf-art{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #23486a;margin:10px 0 20px}.ecadf-feature-link{display:flex;justify-content:space-between;align-items:center;background:#168bd2;color:white;padding:13px 17px;border-radius:8px;font-size:13px;font-weight:700}.ecadf-feature-link b{font-size:18px}
 
-/* Align the ECADF feature card with the top of the Explore content */
+/* Align ECADF card top edge with the first Snowflake Fundamentals card */
 #explore.explore-single{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:start!important;gap:32px!important;flex-direction:initial!important}
 #explore.explore-single>.explore-left{width:100%!important;max-width:none!important;min-width:0!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:22px!important}
-#explore.explore-single>.ecadf-feature{width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;margin:0!important;padding:24px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-self:start!important}
+#explore.explore-single>.ecadf-feature{width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;margin:calc(18px + 1.25em + 18px + 20px + 0px) 0 0!important;padding:24px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-self:start!important}
+#explore.explore-single .explore-intro{margin-bottom:0!important}
 #explore.explore-single .category-list{width:100%!important;margin:0!important}
 #explore.explore-single .ecadf-art{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;margin:12px 0 18px!important}
-@media(max-width:850px){#explore.explore-single{grid-template-columns:minmax(0,1fr)!important;align-items:start!important;gap:28px!important}#explore.explore-single>.ecadf-feature{height:auto!important;max-width:600px!important;justify-self:center!important}}
+@media(max-width:850px){#explore.explore-single{grid-template-columns:minmax(0,1fr)!important;align-items:start!important;gap:28px!important}#explore.explore-single>.ecadf-feature{height:auto!important;max-width:600px!important;margin:0!important;justify-self:center!important}}
 </style>
 </body>
 </html>
