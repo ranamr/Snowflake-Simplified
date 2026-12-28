@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Snowflake;Simplified publications: in-depth guides and special editions.">
+<title>Publications | Snowflake;Simplified</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="script.js"></script>
+<style>
+body{background:#050608;color:#f4f8fc}.publications{max-width:1180px;margin:auto;padding:60px 7% 90px}
+.pub-hero{padding:20px 0 38px;border-bottom:1px solid #1e3044}.pub-kicker{color:#29a9f5;font-size:12px;font-weight:700;letter-spacing:1.8px}.pub-hero h1{font-size:clamp(34px,5vw,56px);line-height:1.12;margin:16px 0}.pub-hero h1 em{font-style:normal;color:#29a9f5}.pub-hero p{max-width:760px;color:#aeb8c7;font-size:17px;line-height:1.75}
+.pub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:38px}
+.pub-card{display:flex;flex-direction:column;overflow:hidden;background:#0b111b;border:1px solid #26364a;border-radius:16px;text-decoration:none;color:#f4f8fc;transition:transform .2s,border-color .2s}.pub-card:hover{transform:translateY(-3px);border-color:#29a9f5}
+.pub-cover{width:100%;aspect-ratio:16/9;object-fit:cover;background:#07111e}.pub-content{padding:25px;display:flex;flex-direction:column;flex:1}.pub-label{font-size:11px;letter-spacing:1.5px;color:#29a9f5;font-weight:700}.pub-content h2{font-size:25px;line-height:1.25;margin:12px 0}.pub-content p{color:#a5b4c6;line-height:1.7;font-size:14px;margin:0 0 22px}.pub-link{margin-top:auto;color:#56bdff;font-size:13px;font-weight:700}
+.back{display:inline-block;margin-top:35px;color:#67c4ff;text-decoration:none;font-size:13px}
+@media(max-width:700px){.pub-grid{grid-template-columns:1fr}.publications{padding:40px 6% 70px}.pub-content{padding:20px}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html"><img class="brand-logo" src="assets/snowflake-simplified-logo.webp" alt="Snowflake;Simplified"></a><button id="menu" aria-label="Toggle navigation">☰</button><nav><a href="index.html#approach">Our Approach</a><a href="index.html#explore">Explore</a><a href="index.html#about">About</a></nav></header>
+<main class="publications">
+<section class="pub-hero"><div class="pub-kicker">SNOWFLAKE;SIMPLIFIED · PUBLICATIONS</div><h1>Ideas worth exploring.<br><em>Guides worth keeping.</em></h1><p>Long-form resources from Snowflake;Simplified—practical frameworks, detailed implementation guides and annual editions that bring important topics together in one place.</p></section>
+<section class="pub-grid" aria-label="Publications">
+<a class="pub-card" href="yearbook.html"><img class="pub-cover" src="assets/yearbook-2026-cover.svg" alt="Snowflake Simplified Yearbook 2026 cover"><div class="pub-content"><span class="pub-label">SPECIAL EDITION · 2026</span><h2>Snowflake Yearbook 2026</h2><p>A year in Snowflake—curated developments, six editorial themes, enterprise perspectives and ideas shaping data and AI.</p><span class="pub-link">Read the Yearbook →</span></div></a>
+<a class="pub-card" href="ecadf.html"><div class="pub-cover" style="display:grid;place-items:center;background:radial-gradient(ellipse at 70% 35%,#123c62,#07111d 70%);color:#29a9f5;font-size:clamp(28px,4vw,48px);font-weight:700;text-align:center;padding:15px;box-sizing:border-box">ECADF<br><span style="font-size:.42em;color:#c6d7e9;font-weight:500">ENTERPRISE CORTEX AGENT<br>DEVELOPMENT FRAMEWORK</span></div><div class="pub-content"><span class="pub-label">IMPLEMENTATION FRAMEWORK</span><h2>Enterprise Cortex Agent Development Framework</h2><p>A practical enterprise guide to building, evaluating, governing and promoting Snowflake Cortex Agents—with an AML Investigator reference implementation.</p><span class="pub-link">Explore the ECADF guide →</span></div></a>
+</section>
+<a class="back" href="index.html#explore">← Back to Explore</a>
+</main>
+<footer><img class="footer-logo" src="assets/snowflake-simplified-logo.webp" alt="Snowflake;Simplified"><span>Learn. Apply. Grow.</span><span>© <span id="year"></span></span></footer>
+</body>
+</html>
