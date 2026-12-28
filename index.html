@@ -134,13 +134,13 @@
 
 .ecadf-feature{display:block;text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s}.ecadf-feature:hover{border-color:#29a9f5;transform:translateY(-3px)}.ecadf-art{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #23486a;margin:10px 0 20px}.ecadf-feature-link{display:flex;justify-content:space-between;align-items:center;background:#168bd2;color:white;padding:13px 17px;border-radius:8px;font-size:13px;font-weight:700}.ecadf-feature-link b{font-size:18px}
 
-/* Explore layout: left copy/categories and right ECADF feature, aligned as one row */
-#explore.explore-single{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.95fr);align-items:center;gap:36px}
-#explore.explore-single>.explore-left{width:100%;max-width:none;min-width:0;display:flex;flex-direction:column;gap:22px}
-#explore.explore-single>.ecadf-feature{width:100%;max-width:none;min-width:0;margin:0;padding:24px;align-self:center;box-sizing:border-box}
-#explore.explore-single .category-list{width:100%;margin:0}
-#explore.explore-single .ecadf-art{display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:10px 0 18px}
-@media(max-width:850px){#explore.explore-single{grid-template-columns:1fr;align-items:start;gap:28px}#explore.explore-single>.ecadf-feature{max-width:600px;justify-self:center}}
+/* Final Explore alignment fix: make the left stack and ECADF card share a true grid row */
+#explore.explore-single{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important;gap:32px!important;flex-direction:initial!important}
+#explore.explore-single>.explore-left{width:100%!important;max-width:none!important;min-width:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:22px!important}
+#explore.explore-single>.ecadf-feature{width:100%!important;max-width:none!important;min-width:0!important;height:100%!important;margin:0!important;padding:24px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-self:stretch!important}
+#explore.explore-single .category-list{width:100%!important;margin:0!important}
+#explore.explore-single .ecadf-art{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;margin:12px 0 18px!important}
+@media(max-width:850px){#explore.explore-single{grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important;gap:28px!important}#explore.explore-single>.ecadf-feature{height:auto!important;max-width:600px!important;justify-self:center!important}}
 </style>
 </body>
 </html>
