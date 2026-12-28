@@ -51,14 +51,12 @@
 <a class="category-card" href="categories/fundamentals.html"><span class="category-number">01</span><span class="category-content"><strong>Snowflake Fundamentals</strong><small>Core Snowflake concepts, architecture, data engineering, performance, security and governance—without AI.</small></span><span class="category-arrow">→</span></a>
 <a class="category-card" href="categories/snowflake-ai.html"><span class="category-number">02</span><span class="category-content"><strong>Snowflake AI</strong><small>Cortex AI, agents, LLMs, AI capabilities, governance and practical implementations.</small></span><span class="category-arrow">→</span></a>
 <a class="category-card" href="https://medium.com/@manoj.rana" target="_blank" rel="noopener noreferrer"><span class="category-number">03</span><span class="category-content"><strong>Thought Leadership</strong><small>Perspectives and articles on Snowflake, data platforms, AI and enterprise adoption.</small></span><span class="category-arrow">→</span></a>
-</div></div></div>
+</div></div>
 <a class="ecadf-feature" href="ecadf.html" aria-label="Explore the Enterprise Cortex Agent Development Framework">
 <div class="ecadf-kicker">FEATURED ENTERPRISE FRAMEWORK <span>ECADF</span></div>
-<img class="ecadf-art" src="assets/ecadf-framework.svg" alt="ECADF: Build, Secure, Engineer. Three Pillars. Eight Stages.">
+<img class="ecadf-art" src="assets/ecadf-framework.jpg" alt="ECADF: Build, Secure, Engineer. Three Pillars. Eight Stages.">
 <div class="ecadf-feature-link">Explore ECADF <b>→</b></div>
 </a>
-</div>
-</div>
 </section>
 <section id="about" class="about focused-about">
 <label>ABOUT</label>
@@ -136,13 +134,13 @@
 
 .ecadf-feature{display:block;text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s}.ecadf-feature:hover{border-color:#29a9f5;transform:translateY(-3px)}.ecadf-art{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #23486a;margin:10px 0 20px}.ecadf-feature-link{display:flex;justify-content:space-between;align-items:center;background:#168bd2;color:white;padding:13px 17px;border-radius:8px;font-size:13px;font-weight:700}.ecadf-feature-link b{font-size:18px}
 
-/* Fix Explore two-column alignment: feature stays alongside copy and category cards */
-#explore.explore-single{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(320px,0.92fr)!important;align-items:center!important;flex-direction:initial!important;gap:34px!important}
-#explore.explore-single>.explore-left{max-width:none!important;width:100%;min-width:0;display:flex;flex-direction:column;gap:24px}
-#explore.explore-single>.ecadf-feature{max-width:none!important;width:100%;margin:0!important;align-self:center;min-width:0}
-#explore.explore-single .category-list{width:100%;margin-top:0}
-#explore.explore-single .ecadf-art{width:100%;height:auto;max-height:460px;object-fit:contain}
-@media(max-width:850px){#explore.explore-single{grid-template-columns:1fr!important;gap:28px!important}#explore.explore-single>.ecadf-feature{max-width:560px!important;justify-self:center}}
+/* Explore layout: left copy/categories and right ECADF feature, aligned as one row */
+#explore.explore-single{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,0.95fr);align-items:center;gap:36px}
+#explore.explore-single>.explore-left{width:100%;max-width:none;min-width:0;display:flex;flex-direction:column;gap:22px}
+#explore.explore-single>.ecadf-feature{width:100%;max-width:none;min-width:0;margin:0;padding:24px;align-self:center;box-sizing:border-box}
+#explore.explore-single .category-list{width:100%;margin:0}
+#explore.explore-single .ecadf-art{display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:10px 0 18px}
+@media(max-width:850px){#explore.explore-single{grid-template-columns:1fr;align-items:start;gap:28px}#explore.explore-single>.ecadf-feature{max-width:600px;justify-self:center}}
 </style>
 </body>
 </html>
