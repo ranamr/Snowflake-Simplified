@@ -135,6 +135,14 @@
 @media(max-width:650px){.ecadf-feature-grid{grid-template-columns:1fr}.ecadf-video{min-height:200px}}
 
 .ecadf-feature{display:block;text-decoration:none;cursor:pointer;transition:border-color .2s,transform .2s}.ecadf-feature:hover{border-color:#29a9f5;transform:translateY(-3px)}.ecadf-art{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #23486a;margin:10px 0 20px}.ecadf-feature-link{display:flex;justify-content:space-between;align-items:center;background:#168bd2;color:white;padding:13px 17px;border-radius:8px;font-size:13px;font-weight:700}.ecadf-feature-link b{font-size:18px}
+
+/* Fix Explore two-column alignment: feature stays alongside copy and category cards */
+#explore.explore-single{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(320px,0.92fr)!important;align-items:center!important;flex-direction:initial!important;gap:34px!important}
+#explore.explore-single>.explore-left{max-width:none!important;width:100%;min-width:0;display:flex;flex-direction:column;gap:24px}
+#explore.explore-single>.ecadf-feature{max-width:none!important;width:100%;margin:0!important;align-self:center;min-width:0}
+#explore.explore-single .category-list{width:100%;margin-top:0}
+#explore.explore-single .ecadf-art{width:100%;height:auto;max-height:460px;object-fit:contain}
+@media(max-width:850px){#explore.explore-single{grid-template-columns:1fr!important;gap:28px!important}#explore.explore-single>.ecadf-feature{max-width:560px!important;justify-self:center}}
 </style>
 </body>
 </html>
