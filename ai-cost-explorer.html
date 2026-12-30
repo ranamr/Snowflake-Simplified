@@ -69,7 +69,7 @@ body{background:#050608;color:#f4f8fc}.cost-page{max-width:1200px;margin:auto;pa
 <div class="card full"><span class="tag">AI FUNCTIONS / AI SQL</span><h3>Find query-level AI function usage</h3><p>Use the current AI Functions usage view to inspect token/feature usage; query history can link AI function calls to the surrounding SQL and warehouse execution.</p><div class="sql">SELECT START_TIME, FUNCTION_NAME, MODEL_NAME, QUERY_ID, WAREHOUSE_ID, METRICS, CREDITS
 FROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_AI_FUNCTIONS_USAGE_HISTORY
 WHERE START_TIME >= DATEADD('day', -30, CURRENT_TIMESTAMP())
-ORDER BY START_TIME DESC LIMIT 100;</div><button class="copy" data-copy="SELECT *\nFROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_AI_FUNCTIONS_USAGE_HISTORY\nWHERE USAGE_TIME >= DATEADD('day', -30, CURRENT_TIMESTAMP())\nORDER BY USAGE_TIME DESC\nLIMIT 100;">Copy SQL</button><p class="help">View name and columns can evolve; confirm in current docs. Legacy CORTEX_FUNCTIONS_QUERY_USAGE_HISTORY is slated for deprecation—prefer the replacement view.</p></div>
+ORDER BY START_TIME DESC LIMIT 100;</div><button class="copy" data-copy="SELECT *\nFROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_AI_FUNCTIONS_USAGE_HISTORY\nWHERE START_TIME >= DATEADD('day', -30, CURRENT_TIMESTAMP())\nORDER BY START_TIME DESC\nLIMIT 100;">Copy SQL</button><p class="help">View name and columns can evolve; confirm in current docs. Legacy CORTEX_FUNCTIONS_QUERY_USAGE_HISTORY is slated for deprecation—prefer the replacement view.</p></div>
 <div class="card"><span class="tag">CORTEX AGENTS</span><h3>Agent usage history</h3><p>Discover run activity and token-based consumption by agent object.</p><div class="sql">SELECT *
 FROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_AGENT_USAGE_HISTORY
 WHERE START_TIME >= DATEADD('day', -30, CURRENT_TIMESTAMP())
@@ -78,7 +78,7 @@ LIMIT 100;</div><button class="copy" data-copy="SELECT *\nFROM SNOWFLAKE.ACCOUNT
 <div class="card"><span class="tag">CORTEX SEARCH</span><h3>Search service consumption</h3><p>Look for service-level usage history and serving/embedding components. Also inspect the index size and service uptime in the service details.</p><div class="sql">SELECT USAGE_DATE, SERVICE_NAME, CONSUMPTION_TYPE, MODEL_NAME, TOKENS, CREDITS
 FROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_SEARCH_DAILY_USAGE_HISTORY
 WHERE USAGE_DATE >= DATEADD('day', -30, CURRENT_DATE())
-ORDER BY USAGE_DATE DESC LIMIT 100;</div><button class="copy" data-copy="SELECT *\nFROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_SEARCH_SERVING_USAGE_HISTORY\nWHERE USAGE_DATE >= DATEADD('day', -30, CURRENT_DATE())\nORDER BY USAGE_DATE DESC\nLIMIT 100;">Copy SQL</button><p class="help">Usage-view names differ across features and releases. See the Search usage documentation and service consumption table for the supported view and fields.</p></div>
+ORDER BY USAGE_DATE DESC LIMIT 100;</div><button class="copy" data-copy="SELECT *\nFROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_SEARCH_DAILY_USAGE_HISTORY\nWHERE USAGE_DATE >= DATEADD('day', -30, CURRENT_DATE())\nORDER BY USAGE_DATE DESC\nLIMIT 100;">Copy SQL</button><p class="help">Usage-view names differ across features and releases. See the Search usage documentation and service consumption table for the supported view and fields.</p></div>
 <div class="card"><span class="tag">DOCUMENT PROCESSING</span><h3>Document AI / Parse Doc</h3><p>Measure pages or document jobs through the feature usage view and application metadata. Use workload logs to calculate monthly throughput.</p><div class="sql">-- Start with AI service usage views in ACCOUNT_USAGE
 -- Search the current Snowflake docs for the feature-specific
 -- Document AI / AI Parse Doc usage history view.
@@ -96,6 +96,82 @@ FROM SNOWFLAKE.ACCOUNT_USAGE.USAGE_IN_CURRENCY_DAILY
 WHERE USAGE_DATE >= DATEADD('day', -30, CURRENT_DATE())
 ORDER BY USAGE_DATE DESC;</div><button class="copy" data-copy="SELECT *\nFROM SNOWFLAKE.ACCOUNT_USAGE.USAGE_IN_CURRENCY_DAILY\nWHERE USAGE_DATE >= DATEADD('day', -30, CURRENT_DATE())\nORDER BY USAGE_DATE DESC;">Copy SQL</button><p class="help">Billing view is a total-account reconciliation source; it may not provide the attribution detail required for per-agent costing.</p></div>
 <div class="card full"><span class="tag">BEFORE YOU TRUST THE ESTIMATE</span><h3>Checklist</h3><ul><li>Confirm the exact AI feature and selected model.</li><li>Use the current Service Consumption Table rate and correct unit.</li><li>Confirm global vs regional routing and AI Credit price.</li><li>Count both input and output tokens where billable; include cached token treatment if relevant.</li><li>For Agents, include orchestration, Analyst/Search, custom tools, SQL/warehouse, retries and other invoked services.</li><li>For Search, include serving uptime, index data plus embeddings, and embedding updates.</li><li>For all workloads, compare estimated values to actual usage history and billing.</li></ul></div>
+</div>
+<div class="card full" style="border-color:#168bd2;margin:25px 0">
+<span class="tag">START HERE · SNOWSIGHT WALKTHROUGH</span>
+<h3>How to actually retrieve these numbers</h3>
+<p>This is a hands-on path, not just a list of views. You need a Snowflake account with access to the relevant usage views. Account Usage data can be delayed; recent activity may not appear yet.</p>
+<ol>
+<li><strong>Open Snowsight:</strong> sign in to your Snowflake account in the browser. In the left navigation, open <strong>Projects → Worksheets</strong> (in some Snowsight versions this is <strong>Workspaces</strong>). Create a SQL worksheet.</li>
+<li><strong>Choose a role and warehouse:</strong> use a role that can read <code>SNOWFLAKE.ACCOUNT_USAGE</code> (often ACCOUNTADMIN or a role granted suitable imported privileges). Select an active warehouse for the worksheet. If access is denied, ask your Snowflake administrator for usage-view access; don't grant yourself elevated access.</li>
+<li><strong>Run a query:</strong> copy one SQL block below into the worksheet and click <strong>Run</strong> (or press Ctrl+Enter). Check the Results grid at the bottom. Use the query's date filter to change the measurement window.</li>
+<li><strong>Get a 30-day baseline:</strong> use the summary queries below to total observed credits and tokens. If your account has less than 30 days of workload history, use the period you have and scale cautiously.</li>
+<li><strong>Map results into the calculator:</strong> use the field mapping table below. Enter measured usage for a live workload; for a future workload, divide by the number of observed requests and multiply by your forecast request volume.</li>
+<li><strong>Save your evidence:</strong> download worksheet results as CSV from the Results grid menu if you want to keep a baseline. The calculator itself doesn't connect to Snowflake or upload your data.</li>
+</ol>
+<p><strong>Important:</strong> these are account usage views, not tables in your own database. Fully qualify them as shown. If a query returns zero rows, check role permissions, the selected date range, feature availability, and whether that feature has actually been used.</p>
+</div>
+<div class="card full">
+<span class="tag">COPY · RUN · READ THE RESULT</span>
+<h3>1. AI function summary: measured tokens and AI credits</h3>
+<p>Run this to summarize the last 30 days by function and model. The output gives you actual billed AI credits and the metric entries Snowflake records. It does <em>not</em> automatically give a per-request average unless you also count requests.</p>
+<div class="sql">SELECT FUNCTION_NAME, MODEL_NAME,
+       COUNT(*) AS USAGE_ROWS,
+       SUM(CREDITS) AS AI_CREDITS_30D,
+       ARRAY_AGG(DISTINCT METRICS) AS METRIC_EXAMPLES
+FROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_AI_FUNCTIONS_USAGE_HISTORY
+WHERE START_TIME >= DATEADD(day, -30, CURRENT_TIMESTAMP())
+GROUP BY FUNCTION_NAME, MODEL_NAME
+ORDER BY AI_CREDITS_30D DESC;</div>
+<button class="copy" data-copy="SELECT FUNCTION_NAME, MODEL_NAME, COUNT(*) AS USAGE_ROWS, SUM(CREDITS) AS AI_CREDITS_30D, ARRAY_AGG(DISTINCT METRICS) AS METRIC_EXAMPLES FROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_AI_FUNCTIONS_USAGE_HISTORY WHERE START_TIME >= DATEADD(day, -30, CURRENT_TIMESTAMP()) GROUP BY FUNCTION_NAME, MODEL_NAME ORDER BY AI_CREDITS_30D DESC;">Copy SQL</button>
+<p class="help"><strong>Read it:</strong> FUNCTION_NAME identifies the feature; MODEL_NAME the model; AI_CREDITS_30D is actual AI credit consumption over the period. METRIC_EXAMPLES shows the metric/unit structure so you can inspect tokens or pages. Usage rows are not necessarily equivalent to user requests.</p>
+<h3>2. Expand metrics to identify token/page units</h3>
+<div class="sql">SELECT h.FUNCTION_NAME, h.MODEL_NAME,
+       f.value:key:metric::STRING AS METRIC_NAME,
+       f.value:key:unit::STRING AS METRIC_UNIT,
+       SUM(TRY_TO_NUMBER(f.value:value)) AS TOTAL_VALUE
+FROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_AI_FUNCTIONS_USAGE_HISTORY h,
+     LATERAL FLATTEN(input => h.METRICS) f
+WHERE h.START_TIME >= DATEADD(day, -30, CURRENT_TIMESTAMP())
+GROUP BY 1,2,3,4
+ORDER BY 1,2,3;</div>
+<button class="copy" data-copy="SELECT h.FUNCTION_NAME, h.MODEL_NAME, f.value:key:metric::STRING AS METRIC_NAME, f.value:key:unit::STRING AS METRIC_UNIT, SUM(TRY_TO_NUMBER(f.value:value)) AS TOTAL_VALUE FROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_AI_FUNCTIONS_USAGE_HISTORY h, LATERAL FLATTEN(input => h.METRICS) f WHERE h.START_TIME >= DATEADD(day, -30, CURRENT_TIMESTAMP()) GROUP BY 1,2,3,4 ORDER BY 1,2,3;">Copy SQL</button>
+<p class="help"><strong>Read it:</strong> find rows whose metric name/unit identifies input tokens, output tokens, total tokens or pages. Snowflake's metric keys can differ by function; inspect the returned names rather than assuming a universal label. For token calculator fields, total input tokens ÷ 1,000,000 and total output tokens ÷ 1,000,000 are your 30-day million-token volumes.</p>
+<h3>3. Warehouse credits: choose the workload warehouse</h3>
+<div class="sql">SELECT WAREHOUSE_NAME, SUM(CREDITS_USED) AS CREDITS_30D
+FROM SNOWFLAKE.ACCOUNT_USAGE.WAREHOUSE_METERING_HISTORY
+WHERE START_TIME >= DATEADD(day, -30, CURRENT_TIMESTAMP())
+GROUP BY WAREHOUSE_NAME
+ORDER BY CREDITS_30D DESC;</div>
+<button class="copy" data-copy="SELECT WAREHOUSE_NAME, SUM(CREDITS_USED) AS CREDITS_30D FROM SNOWFLAKE.ACCOUNT_USAGE.WAREHOUSE_METERING_HISTORY WHERE START_TIME >= DATEADD(day, -30, CURRENT_TIMESTAMP()) GROUP BY WAREHOUSE_NAME ORDER BY CREDITS_30D DESC;">Copy SQL</button>
+<p class="help"><strong>Read it:</strong> pick the warehouse dedicated to your AI workload. CREDITS_30D is total warehouse credit use, not AI-only. For a shared warehouse, isolate AI queries using query history, query tags or a dedicated warehouse before assigning this number to the calculator.</p>
+<h3>4. Search service credits: actual serving/embedding cost</h3>
+<div class="sql">SELECT SERVICE_NAME, CONSUMPTION_TYPE, MODEL_NAME,
+       SUM(TOKENS) AS TOKENS_30D,
+       SUM(CREDITS) AS CREDITS_30D
+FROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_SEARCH_DAILY_USAGE_HISTORY
+WHERE USAGE_DATE >= DATEADD(day, -30, CURRENT_DATE())
+GROUP BY SERVICE_NAME, CONSUMPTION_TYPE, MODEL_NAME
+ORDER BY CREDITS_30D DESC;</div>
+<button class="copy" data-copy="SELECT SERVICE_NAME, CONSUMPTION_TYPE, MODEL_NAME, SUM(TOKENS) AS TOKENS_30D, SUM(CREDITS) AS CREDITS_30D FROM SNOWFLAKE.ACCOUNT_USAGE.CORTEX_SEARCH_DAILY_USAGE_HISTORY WHERE USAGE_DATE >= DATEADD(day, -30, CURRENT_DATE()) GROUP BY SERVICE_NAME, CONSUMPTION_TYPE, MODEL_NAME ORDER BY CREDITS_30D DESC;">Copy SQL</button>
+<p class="help"><strong>Read it:</strong> group by service and consumption type to distinguish serving from embedding/batch categories. For the calculator, actual monthly credits can be entered under Additional AI if you don't have the rate/index inputs needed to model those components separately. Don't enter the same Search credits in both the detailed fields and Additional AI.</p>
+</div>
+<div class="card full">
+<span class="tag">RESULT → CALCULATOR FIELD</span>
+<h3>Exactly what value goes into each input?</h3>
+<table class="cost-table"><thead><tr><th>Calculator field</th><th>How to get it</th><th>What to enter</th></tr></thead><tbody>
+<tr><td>Monthly runs / requests</td><td>Agent usage history or your app/API logs; count distinct request IDs for the same 30-day window.</td><td>Observed requests in 30 days, or forecast monthly requests.</td></tr>
+<tr><td>Average input tokens / run</td><td>AI Functions METRICS or Agent traces; sum input tokens then divide by matched request count.</td><td>Total input tokens ÷ requests. Use a representative pilot if request IDs aren't available.</td></tr>
+<tr><td>Average output tokens / run</td><td>Same process, using output token metric.</td><td>Total output tokens ÷ requests.</td></tr>
+<tr><td>Input/output AI credits per million tokens</td><td>Current Snowflake Service Consumption Table for your selected feature/model and region.</td><td>Rate in the published unit; don't infer it from a different model or function.</td></tr>
+<tr><td>AI credit USD price</td><td>Your Snowflake contract, price sheet or account billing/consumption details.</td><td>Your effective USD per AI credit—not a sample default.</td></tr>
+<tr><td>Search indexed GB &amp; serving rate</td><td>Search service details / documented indexed-size metering unit; compare with Search usage history.</td><td>Measured index GB and current credits per GB-month, if exposed/known. Otherwise use actual Search credits under Additional AI.</td></tr>
+<tr><td>Monthly embedding tokens &amp; rate</td><td>Search daily usage result: filter consumption type for embedding and read TOKENS; use current Consumption Table rate.</td><td>Tokens ÷ 1,000,000 and credits per million tokens.</td></tr>
+<tr><td>Pages &amp; Document AI rate</td><td>AI Functions METRICS for AI_PARSE_DOCUMENT; verify the unit says pages. Rate from current Consumption Table.</td><td>Page count for the month and the published billing rate/unit.</td></tr>
+<tr><td>Warehouse size / hours</td><td>Snowsight warehouse details plus query history/pilot timing; metering history gives actual credits to cross-check.</td><td>Size credit/hour and summed active workload runtime. For auto-suspend/cluster overhead, actual credits are more reliable than simple size × runtime.</td></tr>
+<tr><td>Additional AI / Platform credits</td><td>Usage views and metering for components not modeled above; identify service and avoid overlap.</td><td>Only unmodeled credit totals, split AI vs Platform.</td></tr>
+</tbody></table>
+<p class="help"><strong>Future workload:</strong> run a representative pilot and calculate per-request averages. Then forecast monthly tokens = projected requests × average tokens/request; pages = projected documents × average pages/document; warehouse credits = pilot credits × projected workload/pilot workload. Use separate low/expected/high scenarios. Don't simply multiply the entire account's current usage if other workloads share it.</p>
 </div>
 <div class="section-title"><h2>Input-by-input discovery handbook</h2><p>For every calculator field: use measured Snowflake telemetry when deployed; use pilot measurements and workload logs for forecasts. Do not confuse an assumption with actual usage.</p></div>
 <div class="grid">
