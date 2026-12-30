@@ -92,7 +92,10 @@ body{background:#050608;color:#f4f8fc}.cost-page{max-width:1200px;margin:auto;pa
 #estimate .cost-breakdown .bar-row .bar i{height:100%!important;min-width:0!important}
 #estimate .cost-breakdown .bar-row .bar-value{position:absolute!important;right:9px!important;top:50%!important;transform:translateY(-50%)!important;color:#fff!important;font-weight:800!important;font-size:14px!important;z-index:2!important;white-space:nowrap!important;text-shadow:0 1px 3px #08243a!important}
 @media(max-width:750px){#estimate .cost-breakdown .bar-row{grid-template-columns:100px minmax(0,1fr)!important}}
-.cost-title{display:flex;align-items:center;gap:16px}.calculator-icon{display:inline-flex;flex:0 0 48px;width:48px;height:48px}.calculator-icon svg{width:100%;height:100%}@media(max-width:600px){.cost-title{align-items:flex-start;gap:10px}.calculator-icon{flex-basis:36px;width:36px;height:36px;margin-top:5px}}</style></head>
+.cost-title{display:flex;align-items:center;gap:16px}.calculator-icon{display:inline-flex;flex:0 0 48px;width:48px;height:48px}.calculator-icon svg{width:100%;height:100%}@media(max-width:600px){.cost-title{align-items:flex-start;gap:10px}.calculator-icon{flex-basis:36px;width:36px;height:36px;margin-top:5px}}
+/* Force strong emphasis on breakdown category labels */
+#estimate .cost-breakdown #bars .bar-row > span:first-child{font-weight:900!important;font-size:15px!important;color:#102d49!important;letter-spacing:.1px!important}
+</style></head>
 <body>
 <header><a class="brand" href="index.html">❄ Snowflake;Simplified</a><button id="menu" aria-label="Toggle navigation">☰</button><nav><a href="index.html#approach">Our Approach</a><a href="index.html#explore">Explore</a><a href="categories/snowflake-ai.html">Snowflake AI</a></nav></header>
 <main class="cost-page">
